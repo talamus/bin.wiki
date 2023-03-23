@@ -8,7 +8,7 @@ function INFO { log '[INFO]' "$@"; }
 function WARNING { log '[WARNING]' "$@"; }
 function ERROR { log '[ERROR]' "$@"; exit 1; }
 
-which curl > /dev/null                                         || ERROR CURL "`curl` not installed"
+which curl > /dev/null                                         || ERROR CURL "curl not installed"
 curl -sO https://nimbus.fi/images/desert.jpg                   || ERROR CURL "Background image not found."
 
 INFO "All Ok."
