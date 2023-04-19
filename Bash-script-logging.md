@@ -1,7 +1,7 @@
 ```bash
 #!/bin/bash
 cd "$(dirname "$0")"
-LOG_FILE="$0.log"
+LOG_FILE="$(pwd)/$0.log"
 
 function log { IFS=$'\t'; printf "$(date -Iseconds)\t$*\n" | tee -a "$LOG_FILE"; }
 function INFO {    echo -ne "\e[97;1m"; log '[INFO]'    "$@"; echo -ne "\e[0m"; }
